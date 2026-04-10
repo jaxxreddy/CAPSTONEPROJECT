@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Favourites — StyleMatch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="favourites-page-body">
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="nav-left"></div>
+  <div class="nav-center">
+    <a href="home.html">
+      <img src="Screenshot 2026-02-06 at 11.52.16.png" class="logo" alt="StyleMatch">
+    </a>
+  </div>
+  <div class="nav-right"></div>
+</div>
+
+<!-- HEADER -->
+<div class="favourites-header">
+  <h1><span class="fav-heart-title">♥</span> Favourites</h1>
+  <p id="fav-count"></p>
+</div>
+
+<!-- ACTIONS -->
+<div class="favourites-actions">
+  <a href="home.html" class="back-btn">← Back to Home</a>
+  <button class="clear-btn" id="clear-btn">Clear All</button>
+</div>
+
+<!-- GRID — populated by JS below -->
+<div id="fav-grid"></div>
+
+<!-- EMPTY STATE -->
+<div class="favourites-empty" id="empty-state" style="display:none;">
+  <span class="favourites-empty-icon">♡</span>
+  <span>No favourites yet.<br>Heart a look to save it here.</span>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'stylematch_favourites';
+
+  function getFavourites() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveFavourites(favs) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(favs));
+    } catch (e) {}
+  }
+
+  function removeFavourite(id) {
+    saveFavourites(getFavourites().filter(function (f) { return f.id !== id; }));
+  }
+
+  function renderGrid() {
+    var favs    = getFavourites();
+    var grid    = document.getElementById('fav-grid');
+    var empty   = document.getElementById('empty-state');
+    var count   = document.getElementById('fav-count');
+    var clearBtn = document.getElementById('clear-btn');
+
+    // Wipe grid
+    grid.innerHTML = '';
+
+    if (favs.length === 0) {
+      empty.style.display   = 'flex';
+      clearBtn.style.display = 'none';
+      count.textContent     = '0 saved looks';
+      return;
+    }
+
+    empty.style.display   = 'none';
+    clearBtn.style.display = '';
+    count.textContent     = favs.length + (favs.length === 1 ? ' saved look' : ' saved looks');
+
+    favs.forEach(function (item) {
+      // Card wrapper
+      var card = document.createElement('div');
+      card.className = 'outfit-card';
+
+      // Heart remove button
+      var btn = document.createElement('button');
+      btn.className = 'fav-icon is-fav';
+      btn.textContent = '♥';
+      btn.setAttribute('aria-label', 'Remove from favourites');
+      btn.addEventListener('click', function () {
+        removeFavourite(item.id);
+        renderGrid();
+      });
+
+      // Image
+      var img = document.createElement('img');
+      img.src = item.img || '';
+      img.alt = item.label || 'Outfit';
+
+      // Shop link
+      var link = document.createElement('a');
+      link.href = item.link || '#';
+      link.className = 'shop-btn';
+      link.textContent = 'Shop The Look';
+
+      card.appendChild(btn);
+      card.appendChild(img);
+      card.appendChild(link);
+      grid.appendChild(card);
+    });
+  }
+
+  // Clear all
+  document.getElementById('clear-btn').addEventListener('click', function () {
+    saveFavourites([]);
+    renderGrid();
+  });
+
+  // Run on load
+  renderGrid();
+
+})();
+</script>
+
+</body>
+</html>

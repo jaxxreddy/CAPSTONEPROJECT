@@ -1,0 +1,654 @@
+/* ============================================
+   STYLEMATCH — MASTER STYLESHEET
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400;1,600&display=swap');
+
+/* RESET */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Playfair Display', Georgia, serif;
+  background-color: #000;
+  color: #fff;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ============================================
+   SPLASH SCREEN
+   ============================================ */
+
+#splash {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 1s ease;
+}
+
+.splash-logo {
+  width: clamp(100px, 40vw, 200px);
+  height: auto;
+  animation: splashAnim 2.5s ease forwards;
+}
+
+@keyframes splashAnim {
+  0%   { transform: scale(0.5); opacity: 0; }
+  40%  { transform: scale(1.6); opacity: 1; }
+  70%  { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  transition: opacity 0.5s ease;
+  padding: 0 16px;
+}
+
+.logo {
+  height: 32px;
+  width: auto;
+}
+
+@media (min-width: 768px) {
+  .navbar { height: 80px; }
+  .logo   { height: 40px; }
+}
+
+.nav-left  { flex: 1; }
+.nav-center { flex: 0 0 auto; display: flex; align-items: center; }
+.nav-right { flex: 1; display: flex; justify-content: flex-end; }
+
+/* ============================================
+   VIDEO / HERO
+   ============================================ */
+
+.video-container {
+  width: 100%;
+  height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  padding-top: 60px;
+}
+
+.video-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 50px 500px rgba(0, 0, 0, 1);
+}
+
+@media (min-width: 768px) {
+  .video-container { padding-top: 80px; }
+}
+
+/* ============================================
+   GENDER SECTION — HOME PAGE
+   ============================================ */
+
+.gender-section {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100svh;
+  gap: 8px;
+  padding: 8px;
+}
+
+@media (min-width: 600px) {
+  .gender-section {
+    flex-direction: row;
+    gap: 10px;
+    padding: 10px;
+  }
+}
+
+.men,
+.women {
+  flex: 1;
+  min-height: 45svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 16px;
+  background-size: cover;
+  background-position: center;
+  transition: opacity 0.3s ease;
+  overflow: hidden;
+}
+
+@media (min-width: 600px) {
+  .men, .women { min-height: 80svh; }
+}
+
+.men   { background-image: url("menmodel.jpg"); }
+.women { background-image: url("womenmodel.jpg"); }
+
+.men:hover,
+.women:hover { opacity: 0.82; }
+
+/* ── POSH ITALIC CURSIVE — HOME PAGE ONLY ── */
+.gender-btn {
+  color: #fff;
+  padding: clamp(12px, 3vw, 20px) clamp(24px, 6vw, 40px);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(36px, 7vw, 68px);
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background 0.3s ease, color 0.3s ease, backdrop-filter 0.3s ease;
+  text-shadow: 0 2px 24px rgba(0,0,0,0.7);
+}
+
+.gender-btn:hover {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* ============================================
+   FAVOURITES BUTTON — HOME PAGE
+   ============================================ */
+
+.favourites-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(40px, 8vw, 80px) 16px;
+  background: #000;
+}
+
+.favourites-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #fff;
+  border: 1.5px solid rgba(255,255,255,0.25);
+  border-radius: 60px;
+  padding: clamp(14px, 3vw, 18px) clamp(36px, 7vw, 60px);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(18px, 4vw, 26px);
+  letter-spacing: 0.12em;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.favourites-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(220,38,38,0.12), rgba(220,38,38,0.04));
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none; /* CRITICAL: never block clicks on the <a> tag */
+  border-radius: 60px;
+}
+
+.fav-btn-heart,
+.favourites-btn span {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  font-style: normal;
+}
+
+.favourites-btn:hover::before { opacity: 1; }
+
+.favourites-btn:hover {
+  border-color: #dc2626;
+  box-shadow: 0 0 32px rgba(220,38,38,0.2);
+}
+
+.fav-btn-heart {
+  font-size: clamp(18px, 4vw, 24px);
+  line-height: 1;
+  transition: transform 0.3s ease;
+  position: relative;
+}
+
+.favourites-btn:hover .fav-btn-heart {
+  transform: scale(1.3);
+}
+
+/* ============================================
+   OUTFIT GRID — men.html / women.html
+   ============================================ */
+
+/* Body class that adds navbar clearance */
+.outfit-page-body {
+  padding-top: 60px;
+}
+
+@media (min-width: 768px) {
+  .outfit-page-body { padding-top: 80px; }
+}
+
+/* Unified 3-column grid */
+.outfit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(10px, 2vw, 24px);
+  padding: clamp(20px, 3vw, 36px);
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+@media (max-width: 480px) {
+  .outfit-grid { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 481px) and (max-width: 767px) {
+  .outfit-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* CARD */
+.outfit-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: #111;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  transition: transform 0.3s ease;
+}
+
+.outfit-card:hover { transform: translateY(-6px); }
+
+.outfit-card img {
+  width: 100%;
+  height: 83%;
+  object-fit: cover;
+  display: block;
+  flex-shrink: 0;
+}
+
+.shop-btn {
+  height: 17%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff;
+  color: #000;
+  text-decoration: none;
+  font-weight: 700;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(9px, 1.3vw, 14px);
+  letter-spacing: 0.06em;
+  transition: background 0.3s ease, color 0.3s ease;
+  flex-shrink: 0;
+}
+
+.shop-btn:hover {
+  background: #222;
+  color: #fff;
+}
+
+/* ============================================
+   FAVOURITE HEART ICON
+   ============================================ */
+
+.fav-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  background: rgba(0,0,0,0.42);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  line-height: 1;
+  z-index: 10;
+  transition: background 0.25s ease, transform 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  /* start as outline heart */
+  color: rgba(255,255,255,0.85);
+}
+
+.fav-icon:hover {
+  background: rgba(0,0,0,0.65);
+  transform: scale(1.12);
+}
+
+.fav-icon.is-fav {
+  color: #dc2626;
+}
+
+@keyframes heartPop {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.5); }
+  65%  { transform: scale(0.88); }
+  100% { transform: scale(1); }
+}
+
+.fav-icon.pop {
+  animation: heartPop 0.35s ease forwards;
+}
+
+/* ============================================
+   FAVOURITES PAGE
+   ============================================ */
+
+.favourites-page-body {
+  padding-top: 60px;
+  min-height: 100svh;
+  background: #000;
+}
+
+@media (min-width: 768px) {
+  .favourites-page-body { padding-top: 80px; }
+}
+
+.favourites-header {
+  text-align: center;
+  padding: clamp(32px, 6vw, 60px) 16px clamp(16px, 3vw, 24px);
+}
+
+.favourites-header h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(28px, 6vw, 52px);
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: #fff;
+}
+
+.favourites-header p {
+  font-size: clamp(12px, 2.5vw, 15px);
+  color: rgba(255,255,255,0.4);
+  margin-top: 8px;
+  letter-spacing: 0.06em;
+  font-style: italic;
+}
+
+.fav-heart-title {
+  color: #dc2626;
+  margin-right: 6px;
+}
+
+.favourites-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  padding: 0 16px 24px;
+  flex-wrap: wrap;
+}
+
+.back-btn,
+.clear-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  border-radius: 40px;
+  padding: 10px 24px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(13px, 2.5vw, 17px);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: transparent;
+  color: rgba(255,255,255,0.65);
+}
+
+.back-btn:hover {
+  color: #fff;
+  border-color: rgba(255,255,255,0.5);
+}
+
+.clear-btn {
+  border-color: rgba(220,38,38,0.35);
+  color: rgba(220,38,38,0.75);
+}
+
+.clear-btn:hover {
+  background: rgba(220,38,38,0.08);
+  border-color: #dc2626;
+  color: #dc2626;
+}
+
+.favourites-empty {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  min-height: 45svh;
+  color: rgba(255,255,255,0.3);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(16px, 3vw, 22px);
+  padding: 32px;
+  text-align: center;
+}
+
+.favourites-empty-icon {
+  font-size: clamp(48px, 12vw, 80px);
+  opacity: 0.25;
+}
+
+/* Grid reused from outfit-grid */
+#fav-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(10px, 2vw, 24px);
+  padding: clamp(16px, 3vw, 32px);
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+@media (max-width: 480px) {
+  #fav-grid { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 481px) and (max-width: 767px) {
+  #fav-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ============================================
+   SHOP THE LOOK PAGE
+   ============================================ */
+
+.look-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 80px 16px 40px;
+  gap: 32px;
+}
+
+@media (min-width: 768px) {
+  .look-container {
+    flex-direction: row;
+    padding: 100px 40px 60px;
+    gap: 0;
+  }
+}
+
+.look-image {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+@media (min-width: 768px) { .look-image { width: 50%; } }
+
+.look-image img {
+  width: 90%;
+  max-width: 500px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.look-details {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 16px;
+}
+
+@media (min-width: 768px) {
+  .look-details {
+    width: 50%;
+    padding-left: clamp(40px, 8vw, 200px);
+    padding-right: 0;
+  }
+}
+
+.look-details h2 { font-size: clamp(24px, 5vw, 40px); margin-bottom: 24px; }
+.look-details ul { list-style: none; padding: 0; }
+.look-details li { margin: 12px 0; }
+
+.look-details a {
+  text-decoration: none;
+  font-size: clamp(16px, 3vw, 22px);
+  color: red;
+  position: relative;
+}
+
+.look-details a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: red;
+  transition: width 0.3s ease;
+}
+
+.look-details a:hover::after { width: 100%; }
+.shop-heading { color: olive; }
+
+/* ============================================
+   LOGIN PAGE
+   ============================================ */
+
+.login-body {
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: url("background.jpg") no-repeat center center / cover;
+  font-family: 'Playfair Display', Georgia, serif;
+  padding: 16px;
+  position: relative;
+}
+
+.login-body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.2);
+  z-index: 0;
+}
+
+.login-box {
+  position: relative;
+  z-index: 1;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: clamp(24px, 5vw, 40px);
+  border-radius: 15px;
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  color: #fff;
+}
+
+.login-box h2 { margin-bottom: 20px; font-size: clamp(20px, 5vw, 28px); font-weight: 600; }
+
+.login-box input {
+  width: 100%;
+  padding: 12px 16px;
+  margin: 8px 0;
+  border: none;
+  outline: none;
+  border-radius: 25px;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  font-size: clamp(14px, 3vw, 16px);
+}
+
+.login-box input::placeholder { color: #ddd; }
+.login-box input:focus { background: rgba(255,255,255,0.3); }
+
+.login-box button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 16px;
+  border: none;
+  border-radius: 8px;
+  background: #e95497;
+  color: #fff;
+  font-size: clamp(14px, 3vw, 16px);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.login-box button:hover {
+  background: #f5378d;
+  transform: scale(1.03);
+}
